@@ -45,3 +45,10 @@
 "This program allows you to update and rebuild OpenCore." = "Este programa permite atualizar e recompilar o OpenCore.";
 "Update" = "Atualizar";
 "Missing: %@" = "Em falta: %@";
+"Choose your EFI folder. OpenCore-Package.pkg will be created on the Desktop." = "Escolha a pasta EFI. O OpenCore-Package.pkg será criado na secretária.";
+"Choose" = "Escolher";
+"This is not an EFI folder: %@" = "Esta não é uma pasta EFI: %@";
+"Drop your EFI folder below, or click Choose. OpenCore-Package.pkg will be created on the Desktop." = "Largue a pasta EFI abaixo ou clique em Escolher. O OpenCore-Package.pkg será criado na secretária.";
+"Drop your EFI folder here" = "Largue aqui a pasta EFI";
+"Create" = "Criar";
+"Choose…" = "Escolher…";

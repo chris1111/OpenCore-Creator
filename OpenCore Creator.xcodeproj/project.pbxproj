@@ -10,6 +10,7 @@
 		C0DE10000000000000000002 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = C0DE10000000000000000001 /* Localizable.strings */; };
 		1DDD58160DA1D0A300B32029 /* MainMenu.xib in Resources */ = {isa = PBXBuildFile; fileRef = 1DDD58140DA1D0A300B32029 /* MainMenu.xib */; };
 		3B92A9F90F6ED2CB0023785B /* OpenCoreCreator.applescript in Sources */ = {isa = PBXBuildFile; fileRef = 3B92A9F80F6ED2CB0023785B /* OpenCoreCreator.applescript */; };
+		C0DE30000000000000000002 /* OCDropView.applescript in Sources */ = {isa = PBXBuildFile; fileRef = C0DE30000000000000000001 /* OCDropView.applescript */; };
 		3BC3FB040ED20C27004AC079 /* AppleScriptObjC.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3BC3FB030ED20C27004AC079 /* AppleScriptObjC.framework */; };
 		83CF9F6F2E738CEC00F21921 /* OpenCoreCreator-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 83CF9F6E2E738CEC00F21921 /* OpenCoreCreator-Info.plist */; };
 		83CF9F712E738DD200F21921 /* OpenCore-Creator in Resources */ = {isa = PBXBuildFile; fileRef = 83CF9F702E738DD200F21921 /* OpenCore-Creator */; };
@@ -49,6 +50,7 @@
 		29B97324FDCFA39411CA2CEA /* AppKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppKit.framework; path = /System/Library/Frameworks/AppKit.framework; sourceTree = "<absolute>"; };
 		29B97325FDCFA39411CA2CEA /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = /System/Library/Frameworks/Foundation.framework; sourceTree = "<absolute>"; };
 		3B92A9F80F6ED2CB0023785B /* OpenCoreCreator.applescript */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.applescript; path = OpenCoreCreator.applescript; sourceTree = "<group>"; };
+		C0DE30000000000000000001 /* OCDropView.applescript */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.applescript; path = OCDropView.applescript; sourceTree = "<group>"; };
 		3BC3FB030ED20C27004AC079 /* AppleScriptObjC.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppleScriptObjC.framework; path = /System/Library/Frameworks/AppleScriptObjC.framework; sourceTree = "<absolute>"; };
 		83CF9F6D2E738B0000F21921 /* OpenCoreCreator_Prefix.pch */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = OpenCoreCreator_Prefix.pch; sourceTree = "<group>"; };
 		83CF9F6E2E738CEC00F21921 /* OpenCoreCreator-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "OpenCoreCreator-Info.plist"; sourceTree = "<group>"; };
@@ -79,6 +81,7 @@
 			isa = PBXGroup;
 			children = (
 				3B92A9F80F6ED2CB0023785B /* OpenCoreCreator.applescript */,
+				C0DE30000000000000000001 /* OCDropView.applescript */,
 			);
 			name = Classes;
 			sourceTree = "<group>";
@@ -251,6 +254,7 @@
 			files = (
 				8D11072D0486CEB800E47090 /* main.m in Sources */,
 				3B92A9F90F6ED2CB0023785B /* OpenCoreCreator.applescript in Sources */,
+				C0DE30000000000000000002 /* OCDropView.applescript in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

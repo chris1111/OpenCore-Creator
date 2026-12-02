@@ -44,6 +44,12 @@ script MenuletAppDelegate
     property confirmOKButton : missing value
     property confirmIdx : 0
     property needsPassword : false
+    property packageEFIPath : ""
+    property confirmMode : "build" -- "build" (OpenCore / Kexts / Update) or "pkg" (OpenCore Package)
+    property dropZone : missing value
+    property dropBox : missing value
+    property dropLabel : missing value
+    property chooseButton : missing value
     property optionList : {{"0", "Check OpenCore version"}, {"1", "Build OpenCore"}, {"2", "Check update OpenCore"}, {"3", "Update OpenCore"}, {"4", "Build Kexts OpenCore"}, {"5", "Manuel references OpenCore"}, {"PKG", "OpenCore Package"}, {"V", "View Commits OpenCore"}, {"X", "Quit (Exit)"}}
     
     on doMenuStuff:sender --  OpenCoreCreator
@@ -230,6 +236,37 @@ script MenuletAppDelegate
         confirmOKButton's setAction:"confirmOK:"
         cardView's addSubview:confirmOKButton
         
+        -- Drop zone for OpenCore Package (same place as the password field)
+        set dropZone to current application's OCDropView's alloc()'s initWithFrame:{{24, 58}, {cardW - 48, 90}}
+        dropZone's setDelegateScript:me
+        dropZone's registerForDraggedTypes:{current application's NSPasteboardTypeFileURL}
+        set dropBox to current application's NSBox's alloc()'s initWithFrame:{{0, 0}, {cardW - 48, 90}}
+        dropBox's setBoxType:4
+        dropBox's setTitlePosition:0
+        dropBox's setCornerRadius:10
+        dropBox's setBorderWidth:2
+        dropBox's setBorderColor:(current application's NSColor's separatorColor())
+        dropBox's setFillColor:(current application's NSColor's controlBackgroundColor())
+        dropZone's addSubview:dropBox
+        set dropIcon to current application's NSImageView's alloc()'s initWithFrame:{{18, 25}, {40, 40}}
+        dropIcon's setImage:(my coloredSymbol("folder.badge.plus", current application's NSColor's systemBlueColor(), 26))
+        dropZone's addSubview:dropIcon
+        set dropLabel to current application's NSTextField's wrappingLabelWithString:""
+        dropLabel's setFont:(current application's NSFont's systemFontOfSize:13)
+        dropLabel's setFrame:{{70, 11}, {cardW - 48 - 86, 68}}
+        dropZone's addSubview:dropLabel
+        dropZone's setHidden:true
+        cardView's addSubview:dropZone
+        
+        set chooseButton to current application's NSButton's alloc()'s initWithFrame:{{24, 16}, {130, 32}}
+        chooseButton's setButtonType:7
+        chooseButton's setBezelStyle:1
+        chooseButton's setTitle:(my loc("Choose" & (character id 8230)))
+        chooseButton's setTarget:me
+        chooseButton's setAction:"chooseForPackage:"
+        chooseButton's setHidden:true
+        cardView's addSubview:chooseButton
+        
         confirmCard's setHidden:true
         cView's addSubview:confirmCard
         
@@ -340,6 +377,10 @@ script MenuletAppDelegate
                 showConfirm(idx, loc("This program allows you to update and rebuild OpenCore."), "~/Github/OpenCorePkg", loc("Update"))
                 return
             end if
+        else if optKey is "PKG" then
+            -- OpenCore Package: drop the EFI folder in the panel
+            showPackagePanel(idx)
+            return
         end if
         startTask(optKey, loc(item 2 of opt), "")
     end runOption:
@@ -347,6 +388,10 @@ script MenuletAppDelegate
     -- Show the confirmation panel for option idx (no osascript dialogs)
     on showConfirm(idx, introText, outFolder, okTitle)
         set confirmIdx to idx
+        set confirmMode to "build"
+        dropZone's setHidden:true
+        chooseButton's setHidden:true
+        confirmOKButton's setEnabled:true
         set missingList to missingTools()
         set needsPassword to (count of missingList) > 0
         set opt to item idx of optionList
@@ -387,6 +432,12 @@ script MenuletAppDelegate
     
     on confirmOK:sender
         if (confirmCard's isHidden()) as boolean then return
+        if confirmMode is "pkg" then
+            if packageEFIPath is "" then return
+            hideConfirm()
+            startTask("PKG", loc("OpenCore Package"), "")
+            return
+        end if
         set pw to ""
         if needsPassword then
             set pw to (confirmPassField's stringValue()) as text
@@ -415,6 +466,86 @@ script MenuletAppDelegate
     end showConfirmError
     
     -- Same check as the script: are the build tools already in /usr/local/bin?
+    -- OpenCore Package panel: drop zone for the EFI folder + Choose button
+    on showPackagePanel(idx)
+        set confirmIdx to idx
+        set confirmMode to "pkg"
+        set needsPassword to false
+        set packageEFIPath to ""
+        set opt to item idx of optionList
+        confirmIcon's setImage:(my tileIcon(item idx of optionSymbols, item idx of optionColors, 48))
+        confirmTitle's setStringValue:(loc(item 2 of opt))
+        confirmBody's setStringValue:(loc("Drop your EFI folder below, or click Choose. OpenCore-Package.pkg will be created on the Desktop."))
+        confirmPassLabel's setHidden:true
+        confirmPassField's setHidden:true
+        confirmPassField's setStringValue:""
+        confirmError's setStringValue:""
+        dropLabel's setTextColor:(current application's NSColor's secondaryLabelColor())
+        dropLabel's setStringValue:(loc("Drop your EFI folder here"))
+        dropBox's setBorderColor:(current application's NSColor's separatorColor())
+        dropZone's setHidden:false
+        chooseButton's setHidden:false
+        confirmOKButton's setTitle:(loc("Create"))
+        confirmOKButton's setEnabled:false
+        setOptionsEnabled(false)
+        confirmCard's setHidden:false
+    end showPackagePanel
+    
+    -- Called by the drop zone while a folder is dragged over it
+    on setDropHighlight:flag
+        if (flag as boolean) then
+            dropBox's setBorderColor:(current application's NSColor's controlAccentColor())
+        else if packageEFIPath is not "" then
+            dropBox's setBorderColor:(current application's NSColor's systemGreenColor())
+        else
+            dropBox's setBorderColor:(current application's NSColor's separatorColor())
+        end if
+    end setDropHighlight:
+    
+    -- Called by the drop zone (and by Choose...) with the dropped path
+    on efiDropped:droppedPath
+        set efiPath to resolveEFIFolder(droppedPath as text)
+        if efiPath is "" then
+            set packageEFIPath to ""
+            dropBox's setBorderColor:(current application's NSColor's systemRedColor())
+            dropLabel's setTextColor:(current application's NSColor's systemRedColor())
+            dropLabel's setStringValue:(locf("This is not an EFI folder: %@", droppedPath as text))
+            confirmOKButton's setEnabled:false
+        else
+            set packageEFIPath to efiPath
+            dropBox's setBorderColor:(current application's NSColor's systemGreenColor())
+            dropLabel's setTextColor:(current application's NSColor's labelColor())
+            dropLabel's setStringValue:efiPath
+            confirmOKButton's setEnabled:true
+        end if
+    end efiDropped:
+    
+    on chooseForPackage:sender
+        current application's NSApp's activateIgnoringOtherApps:true
+        set openPanel to current application's NSOpenPanel's openPanel()
+        openPanel's setCanChooseDirectories:true
+        openPanel's setCanChooseFiles:false
+        openPanel's setAllowsMultipleSelection:false
+        openPanel's setCanCreateDirectories:false
+        openPanel's setMessage:(loc("Choose your EFI folder. OpenCore-Package.pkg will be created on the Desktop."))
+        openPanel's setPrompt:(loc("Choose"))
+        if ((openPanel's runModal()) as integer) is not 1 then return
+        my efiDropped:((openPanel's |URL|()'s |path|()) as text)
+    end chooseForPackage:
+    
+    -- EFI folder (named EFI), or a folder that contains EFI; "" if neither
+    on resolveEFIFolder(thePath)
+        set fm to current application's NSFileManager's defaultManager()
+        set isDir to false
+        set pathString to current application's NSString's stringWithString:thePath
+        set {fileFound, isDir} to fm's fileExistsAtPath:thePath isDirectory:(reference)
+        if not (fileFound as boolean) or not (isDir as boolean) then return ""
+        if ((pathString's lastPathComponent()'s uppercaseString()) as text) is "EFI" then return thePath
+        set {fileFound, isDir} to fm's fileExistsAtPath:(thePath & "/EFI") isDirectory:(reference)
+        if (fileFound as boolean) and (isDir as boolean) then return thePath & "/EFI"
+        return ""
+    end resolveEFIFolder
+    
     on toolsInstalled()
         return (count of missingTools()) = 0
     end toolsInstalled
@@ -460,8 +591,8 @@ script MenuletAppDelegate
     
     on startTask(optKey, optTitle, pw)
         if optKey is "PKG" then
-            -- OpenCore Package: copy the package folder to the Desktop and reveal it
-            set taskArgs to {POSIX path of (path to resource "Package")}
+            -- OpenCore Package: build OpenCore-Package.pkg with the chosen EFI folder (on the Desktop)
+            set taskArgs to {POSIX path of (path to resource "Package"), packageEFIPath}
         else
             set taskArgs to {POSIX path of (path to resource "OpenCore-Creator"), "--app", optKey}
             if pw is not "" then set end of taskArgs to "--pass-stdin"

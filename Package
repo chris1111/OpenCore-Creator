@@ -1,12 +1,41 @@
 #!/bin/bash
 # script OpenCore-Package
+# Usage: Package <path to the EFI folder>
+# Builds OpenCore-Package.pkg with the user's EFI folder and puts it on the Desktop.
 PARENTDIR=$(dirname "$0")
 cd "$PARENTDIR"
+EFI_SRC="$1"
+PKG_OUT="$HOME/Desktop/OpenCore-Package.pkg"
 echo "OpenCore Package"
+
+if [ -z "$EFI_SRC" ] || [ ! -d "$EFI_SRC" ]; then
+  echo "Error: EFI folder not found: $EFI_SRC"
+  exit 1
+fi
+echo "EFI folder: $EFI_SRC"
+
+# Work in a temporary copy of OpenCorePackage (nothing is left on the Desktop)
+WORK=$(mktemp -d "${TMPDIR:-/tmp}/OpenCorePackage.XXXXXX") || exit 1
+trap 'rm -rf "$WORK"' EXIT
+cp -Rp ./OpenCorePackage "$WORK/OpenCorePackage" || exit 1
+rm -f "$WORK/OpenCorePackage/OC-EFI/.gitkeep"
+
+# Put the EFI folder in OC-EFI (same as dragging it into OC-EFI)
+echo "Copy EFI to OC-EFI"
+cp -Rp "$EFI_SRC" "$WORK/OpenCorePackage/OC-EFI/EFI" || exit 1
 Sleep 1
-rm -rf $HOME/Desktop/OpenCorePackage
-Sleep 2
-cp -rp ./OpenCorePackage $HOME/Desktop/OpenCorePackage
-Sleep 1
-SetFile -a E $HOME/Desktop/OpenCorePackage/OC-Package.command
-Open -R $HOME/Desktop/OpenCorePackage/OC-Package.command
+
+# Build the package with OC-Package.command (pkgbuild + productbuild)
+/bin/bash "$WORK/OpenCorePackage/OC-Package.command"
+
+if [ ! -f "$WORK/OpenCorePackage/OpenCore-Package.pkg" ]; then
+  echo "Error: OpenCore-Package.pkg was not created"
+  exit 1
+fi
+
+rm -rf "$PKG_OUT"
+cp -p "$WORK/OpenCorePackage/OpenCore-Package.pkg" "$PKG_OUT" || exit 1
+echo "======================================="
+echo "OpenCore-Package.pkg created on the Desktop"
+echo "======================================="
+Open -R "$PKG_OUT"

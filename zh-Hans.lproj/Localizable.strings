@@ -45,3 +45,10 @@
 "This program allows you to update and rebuild OpenCore." = "此程序可用于更新并重新编译 OpenCore。";
 "Update" = "更新";
 "Missing: %@" = "缺少：%@";
+"Choose your EFI folder. OpenCore-Package.pkg will be created on the Desktop." = "请选择你的 EFI 文件夹。OpenCore-Package.pkg 将创建在桌面上。";
+"Choose" = "选取";
+"This is not an EFI folder: %@" = "这不是 EFI 文件夹：%@";
+"Drop your EFI folder below, or click Choose. OpenCore-Package.pkg will be created on the Desktop." = "将 EFI 文件夹拖到下方，或点按“选取”。OpenCore-Package.pkg 将创建在桌面上。";
+"Drop your EFI folder here" = "将 EFI 文件夹拖到这里";
+"Create" = "创建";
+"Choose…" = "选取…";

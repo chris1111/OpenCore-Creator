@@ -45,3 +45,10 @@
 "This program allows you to update and rebuild OpenCore." = "このプログラムで OpenCore をアップデートして再ビルドできます。";
 "Update" = "アップデート";
 "Missing: %@" = "見つかりません：%@";
+"Choose your EFI folder. OpenCore-Package.pkg will be created on the Desktop." = "EFI フォルダを選択してください。デスクトップに OpenCore-Package.pkg が作成されます。";
+"Choose" = "選択";
+"This is not an EFI folder: %@" = "EFI フォルダではありません：%@";
+"Drop your EFI folder below, or click Choose. OpenCore-Package.pkg will be created on the Desktop." = "下に EFI フォルダをドロップするか、「選択」をクリックしてください。デスクトップに OpenCore-Package.pkg が作成されます。";
+"Drop your EFI folder here" = "ここに EFI フォルダをドロップ";
+"Create" = "作成";
+"Choose…" = "選択…";

@@ -45,3 +45,10 @@
 "This program allows you to update and rebuild OpenCore." = "Met dit programma kun je OpenCore bijwerken en opnieuw bouwen.";
 "Update" = "Werk bij";
 "Missing: %@" = "Ontbreekt: %@";
+"Choose your EFI folder. OpenCore-Package.pkg will be created on the Desktop." = "Kies je EFI-map. OpenCore-Package.pkg wordt op het bureaublad aangemaakt.";
+"Choose" = "Kies";
+"This is not an EFI folder: %@" = "Dit is geen EFI-map: %@";
+"Drop your EFI folder below, or click Choose. OpenCore-Package.pkg will be created on the Desktop." = "Sleep je EFI-map hieronder of klik op Kies. OpenCore-Package.pkg wordt op het bureaublad aangemaakt.";
+"Drop your EFI folder here" = "Sleep je EFI-map hierheen";
+"Create" = "Maak aan";
+"Choose…" = "Kies…";
