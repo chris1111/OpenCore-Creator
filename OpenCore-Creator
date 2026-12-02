@@ -128,43 +128,14 @@ echo "= = = = = = = = = = = = = = = = = = = = = = = = =  "
 echo "`tput setaf 7``tput sgr0``tput bold``tput setaf 26`Check OpenCore version.`tput sgr0` `tput setaf 7``tput sgr0`"
 echo " "
 }
-function OPENCORE
+# Check that nasm, ndisasm, iasl and mtoc are in /usr/local/bin
+# (needed by build_duet.tool / build_oc.tool); download and install them if missing.
+# $1 = label shown in the log ("Build OpenCore" or "Update OpenCore")
+function CHECK_BINARIES
 {
-head
-echo " "
-if [ "$APP_MODE" != "1" ]; then  # app mode: the app already asked for confirmation
-response=$(osascript -e 'tell app "System Events" to display dialog "
-Welcome to OpenCore Creator
-This program allows you to build OpenCore.
-You need Xcode and the Command Line Tools installed.
-The output folder will be in
-➤ $HOME/Github/OpenCorePkg
-
-Works from macOS Big Sur 11 to macOS Tahoe 26
-
-\n\nCancel Quit" buttons {"Cancel","OpenCore"} default button 2 with title "'"$apptitle"' '"$version"'" with icon POSIX file "'"$iconfile"'"  ')
-
-answer=$(echo $response | grep "OpenCore")
-
-# Cancel is user does not select OpenCore
-if [ ! "$answer" ] ; then
-  osascript -e 'display notification "Program closing" with title "'"$apptitle"'" subtitle "User cancelled"'
-echo "              = = = = = = = = = = = = = = = = = = = = = = = = =  "
-
-tput blink                    
-echo "                      User Cancel OpenCore Creator" 
-tput sgr0
-
-echo "              = = = = = = = = = = = = = = = = = = = = = = = = =  "
-  exit 0
-fi
-fi
-
-echo "Build OpenCore"
-Sleep 4
 file="/usr/local/bin/"
 if [[ -f $file/nasm && -f $file/ndisasm && -f $file/iasl && -f $file/mtoc ]]; then
- echo "Binary files exists ! Build OpenCore"
+ echo "Binary files exists ! $1"
  Sleep 3
 else
  echo "Some binary files are missing"
@@ -209,9 +180,45 @@ sudo cp -Rp $BIN/ndisasm /usr/local/bin
 sudo cp -Rp $BIN/nasm /usr/local/bin
 sudo cp -Rp $BIN/iasl /usr/local/bin
 sudo cp -Rp $BIN/mtoc /usr/local/bin
-echo "Build OpenCore ✅"
+echo "$1 ✅"
 Sleep 3
 fi
+}
+function OPENCORE
+{
+head
+echo " "
+if [ "$APP_MODE" != "1" ]; then  # app mode: the app already asked for confirmation
+response=$(osascript -e 'tell app "System Events" to display dialog "
+Welcome to OpenCore Creator
+This program allows you to build OpenCore.
+You need Xcode and the Command Line Tools installed.
+The output folder will be in
+➤ $HOME/Github/OpenCorePkg
+
+Works from macOS Big Sur 11 to macOS Tahoe 26
+
+\n\nCancel Quit" buttons {"Cancel","OpenCore"} default button 2 with title "'"$apptitle"' '"$version"'" with icon POSIX file "'"$iconfile"'"  ')
+
+answer=$(echo $response | grep "OpenCore")
+
+# Cancel is user does not select OpenCore
+if [ ! "$answer" ] ; then
+  osascript -e 'display notification "Program closing" with title "'"$apptitle"'" subtitle "User cancelled"'
+echo "              = = = = = = = = = = = = = = = = = = = = = = = = =  "
+
+tput blink                    
+echo "                      User Cancel OpenCore Creator" 
+tput sgr0
+
+echo "              = = = = = = = = = = = = = = = = = = = = = = = = =  "
+  exit 0
+fi
+fi
+
+echo "Build OpenCore"
+Sleep 4
+CHECK_BINARIES "Build OpenCore"
 
 if [ "/$HOME/Github/OpenCorePkg" ]; then
 	rm -rf "/$HOME/Github/OpenCorePkg"
@@ -272,6 +279,9 @@ echo "OpenCore Update"
 current_date_time="`date "+%Y-%m-%d %H:%M:%S"`";
 echo Update Starting $current_date_time;
 Sleep 2
+if [[ -d ~/Github/OpenCorePkg/.git ]]; then
+  CHECK_BINARIES "Update OpenCore"
+fi
 echo "[Git Pull OpenCorePkg ⬇︎ ]"
 cd ~/Github/OpenCorePkg
 if [[ -d .git ]]; then

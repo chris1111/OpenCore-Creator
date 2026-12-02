@@ -42,3 +42,5 @@
 "Log saved" = "Журнал сохранён";
 "Cannot save the log: %@" = "Не удалось сохранить журнал: %@";
 "Quit" = "Завершить";
+"This program allows you to update and rebuild OpenCore." = "Эта программа позволяет обновить и пересобрать OpenCore.";
+"Update" = "Обновить";

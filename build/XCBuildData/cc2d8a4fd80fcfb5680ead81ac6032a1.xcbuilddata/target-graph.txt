@@ -1,2 +1,0 @@
-Target dependency graph (1 target)
-Target 'OpenCore Creator' in project 'OpenCore Creator' (no dependencies)

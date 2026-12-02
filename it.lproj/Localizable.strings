@@ -42,3 +42,5 @@
 "Log saved" = "Log salvato";
 "Cannot save the log: %@" = "Impossibile salvare il log: %@";
 "Quit" = "Esci";
+"This program allows you to update and rebuild OpenCore." = "Questo programma permette di aggiornare e ricompilare OpenCore.";
+"Update" = "Aggiorna";

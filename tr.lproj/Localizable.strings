@@ -42,3 +42,5 @@
 "Log saved" = "Günlük kaydedildi";
 "Cannot save the log: %@" = "Günlük kaydedilemiyor: %@";
 "Quit" = "Çık";
+"This program allows you to update and rebuild OpenCore." = "Bu program OpenCore'u güncellemenizi ve yeniden derlemenizi sağlar.";
+"Update" = "Güncelle";

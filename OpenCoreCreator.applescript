@@ -334,6 +334,12 @@ script MenuletAppDelegate
         else if optKey is "4" then
             showConfirm(idx, loc("This program allows you to build kexts for OpenCore."), "~/Github/Build-Kexts", loc("Build Kexts"))
             return
+        else if optKey is "3" then
+            -- Update rebuilds OpenCore: ask the admin password only if nasm/iasl/mtoc are missing
+            if not toolsInstalled() then
+                showConfirm(idx, loc("This program allows you to update and rebuild OpenCore."), "~/Github/OpenCorePkg", loc("Update"))
+                return
+            end if
         end if
         startTask(optKey, loc(item 2 of opt), "")
     end runOption:
