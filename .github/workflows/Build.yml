@@ -5,6 +5,9 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-macos:
     name: Build OpenCore-Creator
@@ -22,7 +25,7 @@ jobs:
       - name: Build OpenCore-Creator
         run: |
           chmod +x ./makefile
-          
+
       - name: Prepare Release
         run: |
           make
@@ -39,3 +42,27 @@ jobs:
           name: OpenCore-Creator-${{ env.GIT_SHA }}
           path: |
             build/Release.tar
+
+      # ---- GitHub Release: only when a version tag (V11, V12, ...) is pushed ----
+      - name: Create DMG
+        if: startsWith(github.ref, 'refs/tags/V')
+        run: |
+          rm -rf dmg && mkdir dmg
+          cp -R "build/Release/OpenCore Creator.app" dmg/
+          ln -s /Applications dmg/Applications
+          hdiutil create -volname "OpenCore Creator" -srcfolder dmg -ov -format UDZO "OpenCore-Creator-${GITHUB_REF_NAME}.dmg"
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/V')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          DMG="OpenCore-Creator-${GITHUB_REF_NAME}.dmg"
+          NOTES="RELEASE_NOTES.md"
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            # Release already created on GitHub: update notes and replace the DMG
+            gh release edit "$GITHUB_REF_NAME" --title "OpenCore Creator ${GITHUB_REF_NAME}" --notes-file "$NOTES"
+            gh release upload "$GITHUB_REF_NAME" "$DMG" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" "$DMG" --title "OpenCore Creator ${GITHUB_REF_NAME}" --notes-file "$NOTES"
+          fi
