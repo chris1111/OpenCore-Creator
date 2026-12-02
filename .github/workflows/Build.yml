@@ -4,6 +4,8 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+  release:
+    types: [published]
 
 permissions:
   contents: write
@@ -59,6 +61,40 @@ jobs:
         run: |
           DMG="OpenCore-Creator-${GITHUB_REF_NAME}.dmg"
           NOTES="RELEASE_NOTES.md"
+          if [ ! -f "$NOTES" ]; then
+            # No RELEASE_NOTES.md in the repo: use the notes below
+            NOTES="$RUNNER_TEMP/release_notes.md"
+            cat > "$NOTES" <<'EOF'
+          ## OpenCore Creator V11
+
+          ### Update 01 Dec 2026 — New native app window
+
+          - Every option now runs inside OpenCore Creator, no more Terminal: live log of git, xcodebuild and the build tools
+          - **Save Log** button: save the full log to a dated `.log` file
+          - **Stop** button: stops the script and every process it started (git, xcodebuild, ...)
+          - Indeterminate progress bar while an option is running
+          - Native sidebar with colored SF Symbols
+          - Built-in confirmation panel for Build OpenCore and Build Kexts, with an administrator password field when nasm, iasl or mtoc must be installed in `/usr/local/bin` (password checked before the build, no more osascript dialogs)
+          - OpenCore Package moved from the status menu into the app window
+          - Terminal Profile removed from the app (still available when the script is run in Terminal)
+          - Localized in 16 languages: da, de, en, es, fr, fr-CA, it, ja, ko, nl, pl, pt-PT, ru, sv, tr, zh-Hans
+          - New dark project page
+
+          ### Output folders
+          - OpenCore ➤ `$HOME/Github/OpenCorePkg`
+          - Kexts ➤ `$HOME/Github/Build-Kexts`
+
+          ### Requirements
+          - macOS Big Sur 11 to macOS Tahoe 26
+          - Xcode and the Command Line Tools (`xcode-select --install`)
+
+          ### Install
+          - Open the DMG and drag **OpenCore Creator** to Applications
+          - Run it from the status menu, then choose **OpenCore Creator**
+
+          #### Credit: ☞ [Acidanthera](https://github.com/acidanthera), [Apple](https://developer.apple.com/)
+          EOF
+          fi
           if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
             # Release already created on GitHub: update notes and replace the DMG
             gh release edit "$GITHUB_REF_NAME" --title "OpenCore Creator ${GITHUB_REF_NAME}" --notes-file "$NOTES"
