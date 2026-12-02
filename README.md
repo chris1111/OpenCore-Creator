@@ -113,12 +113,8 @@
 - Click to OpenCore Creator and choose Build OpenCore
 <img width="592" height="534" alt="489060426-5997ee69-2891-4f77-acd3-f6fb19e656fb" src="https://github.com/user-attachments/assets/8d16e8d7-c991-49d0-901c-4529a5a8f42b" />
 
-
 #### Option OpenCore Package: to create a macOS installer of OpenCore
-<img width="1049" height="841" alt="Screenshot 3" src="https://github.com/user-attachments/assets/fd42cf8d-b908-4821-a85f-ca1d24a7d95e" />
-
-
-
+<img width="592" height="396" alt="725889775-8d16e8d7-c991-49d0-901c-4529a5a8f42b copy" src="https://github.com/user-attachments/assets/ace78fec-e56c-45ad-83fc-a24c47186f20" />
 
 
 
