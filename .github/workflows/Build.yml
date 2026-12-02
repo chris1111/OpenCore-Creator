@@ -65,9 +65,15 @@ jobs:
             # No RELEASE_NOTES.md in the repo: use the notes below
             NOTES="$RUNNER_TEMP/release_notes.md"
             cat > "$NOTES" <<'EOF'
-          ## OpenCore Creator V13
+          ## OpenCore Creator V14
 
-          ### Update 02 Dec 2026 — Icons fix
+          ### Update 02 Dec 2026 — OpenCore Package in the app
+          - **OpenCore Package** now opens a panel in the app window: drop your EFI folder in the drop zone (or click Choose...), then click Create
+          - The EFI folder is checked before the build (a folder named EFI, or a folder that contains EFI)
+          - The package is built in the app window with the live log, and **OpenCore-Package.pkg** is created on the Desktop, then revealed in Finder
+          - Nothing else is copied to the Desktop anymore
+
+          ### Update 02 Dec 2026 — Icons fix (V13)
           - Fixed the sidebar icons of Check OpenCore version, Update OpenCore and Quit, which showed a plain white disc (now outline SF Symbols: info, down arrow and X)
 
           ### Update 02 Dec 2026 — Build tools check (V12)
