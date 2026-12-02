@@ -100,7 +100,7 @@
 
 -------------------------------------------------------
 
-#### Download Release V10 ➥ [OpenCore Creator-V10.dmg](https://github.com/chris1111/OpenCore-Creator/releases/tag/V10)
+#### Download Latest Release ➥ [OpenCore Creator](https://github.com/chris1111/OpenCore-Creator/releases/latest)
 
 #### Move the App to the Applications 
 - Go to System Settings/Login Items & Extensions then add the app by the + button to make the app at login
