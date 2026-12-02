@@ -44,3 +44,4 @@
 "Quit" = "Avsluta";
 "This program allows you to update and rebuild OpenCore." = "Med det här programmet kan du uppdatera och bygga om OpenCore.";
 "Update" = "Uppdatera";
+"Missing: %@" = "Saknas: %@";

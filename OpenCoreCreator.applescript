@@ -347,7 +347,8 @@ script MenuletAppDelegate
     -- Show the confirmation panel for option idx (no osascript dialogs)
     on showConfirm(idx, introText, outFolder, okTitle)
         set confirmIdx to idx
-        set needsPassword to not toolsInstalled()
+        set missingList to missingTools()
+        set needsPassword to (count of missingList) > 0
         set opt to item idx of optionList
         confirmIcon's setImage:(my tileIcon(item idx of optionSymbols, item idx of optionColors, 48))
         confirmTitle's setStringValue:(loc(item 2 of opt))
@@ -356,6 +357,15 @@ script MenuletAppDelegate
         confirmPassField's setHidden:(not needsPassword)
         confirmPassField's setStringValue:""
         confirmError's setStringValue:""
+        if needsPassword then
+            -- show which tools are missing (e.g. "Missing: nasm")
+            set savedDelims to AppleScript's text item delimiters
+            set AppleScript's text item delimiters to ", "
+            set missingText to missingList as text
+            set AppleScript's text item delimiters to savedDelims
+            confirmError's setTextColor:(current application's NSColor's systemOrangeColor())
+            confirmError's setStringValue:(locf("Missing: %@", missingText))
+        end if
         confirmOKButton's setTitle:okTitle
         setOptionsEnabled(false)
         confirmCard's setHidden:false
@@ -406,12 +416,18 @@ script MenuletAppDelegate
     
     -- Same check as the script: are the build tools already in /usr/local/bin?
     on toolsInstalled()
-        set fm to current application's NSFileManager's defaultManager()
-        repeat with toolName in {"nasm", "ndisasm", "iasl", "mtoc"}
-            if not ((fm's fileExistsAtPath:("/usr/local/bin/" & (contents of toolName))) as boolean) then return false
-        end repeat
-        return true
+        return (count of missingTools()) = 0
     end toolsInstalled
+    
+    -- Names of the build tools missing in /usr/local/bin
+    on missingTools()
+        set fm to current application's NSFileManager's defaultManager()
+        set missingList to {}
+        repeat with toolName in {"nasm", "ndisasm", "iasl", "mtoc"}
+            if not ((fm's fileExistsAtPath:("/usr/local/bin/" & (contents of toolName))) as boolean) then set end of missingList to (contents of toolName)
+        end repeat
+        return missingList
+    end missingTools
     
     -- Check the admin password with sudo (password sent on stdin, never on the command line)
     on passwordIsValid(pw)

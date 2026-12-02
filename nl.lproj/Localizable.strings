@@ -44,3 +44,4 @@
 "Quit" = "Stop";
 "This program allows you to update and rebuild OpenCore." = "Met dit programma kun je OpenCore bijwerken en opnieuw bouwen.";
 "Update" = "Werk bij";
+"Missing: %@" = "Ontbreekt: %@";

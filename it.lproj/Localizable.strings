@@ -44,3 +44,4 @@
 "Quit" = "Esci";
 "This program allows you to update and rebuild OpenCore." = "Questo programma permette di aggiornare e ricompilare OpenCore.";
 "Update" = "Aggiorna";
+"Missing: %@" = "Mancante: %@";

@@ -44,3 +44,4 @@
 "Quit" = "종료";
 "This program allows you to update and rebuild OpenCore." = "이 프로그램으로 OpenCore를 업데이트하고 다시 빌드할 수 있습니다.";
 "Update" = "업데이트";
+"Missing: %@" = "없음: %@";

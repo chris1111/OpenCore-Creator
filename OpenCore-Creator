@@ -138,7 +138,9 @@ if [[ -f $file/nasm && -f $file/ndisasm && -f $file/iasl && -f $file/mtoc ]]; th
  echo "Binary files exists ! $1"
  Sleep 3
 else
- echo "Some binary files are missing"
+ missing=""
+ for b in nasm ndisasm iasl mtoc; do [[ -f $file/$b ]] || missing="$missing $b"; done
+ echo "Some binary files are missing:$missing"
 echo "
 =======================================
 Some binary files are missing! 🚫
@@ -349,7 +351,9 @@ if [[ -f $file/nasm && -f $file/ndisasm && -f $file/iasl && -f $file/mtoc ]]; th
  echo "Binary files exists ! Build Kexts"
  Sleep 3
 else
- echo "Some binary files are missing"
+ missing=""
+ for b in nasm ndisasm iasl mtoc; do [[ -f $file/$b ]] || missing="$missing $b"; done
+ echo "Some binary files are missing:$missing"
 echo "
 =======================================
 Some binary files are missing! 🚫
