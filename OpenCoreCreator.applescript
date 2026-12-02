@@ -105,7 +105,7 @@ script MenuletAppDelegate
         cView's addSubview:subLabel
         
         -- Option rows: colored SF Symbol tile + title
-        set optionSymbols to {"info.circle.fill", "hammer.fill", "arrow.triangle.2.circlepath", "arrow.down.circle.fill", "cpu", "book.fill", "shippingbox.fill", "clock.arrow.circlepath", "xmark.circle.fill"}
+        set optionSymbols to {"info.circle", "hammer.fill", "arrow.triangle.2.circlepath", "arrow.down.circle", "cpu", "book.fill", "shippingbox.fill", "clock.arrow.circlepath", "xmark.circle"}
         set colorClass to current application's NSColor
         set optionColors to {colorClass's systemBlueColor(), colorClass's systemOrangeColor(), colorClass's systemGreenColor(), colorClass's systemTealColor(), colorClass's systemPurpleColor(), colorClass's systemBrownColor(), colorClass's systemIndigoColor(), colorClass's systemPinkColor(), colorClass's systemRedColor()}
         set rowFont to current application's NSFont's systemFontOfSize:13 weight:0.23 -- medium
