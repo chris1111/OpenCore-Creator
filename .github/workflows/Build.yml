@@ -65,9 +65,12 @@ jobs:
             # No RELEASE_NOTES.md in the repo: use the notes below
             NOTES="$RUNNER_TEMP/release_notes.md"
             cat > "$NOTES" <<'EOF'
-          ## OpenCore Creator V12
+          ## OpenCore Creator V13
 
-          ### Update 02 Dec 2026 — Build tools check
+          ### Update 02 Dec 2026 — Icons fix
+          - Fixed the sidebar icons of Check OpenCore version, Update OpenCore and Quit, which showed a plain white disc (now outline SF Symbols: info, down arrow and X)
+
+          ### Update 02 Dec 2026 — Build tools check (V12)
           - **Update OpenCore** now checks that nasm, ndisasm, iasl and mtoc are in `/usr/local/bin` before rebuilding, and installs the missing ones (same as Build OpenCore)
           - The confirmation panel shows which tools are missing (e.g. "Missing: nasm") above the administrator password field; the password is asked only when a tool is missing
           - The log names the missing tools: "Some binary files are missing: nasm"
