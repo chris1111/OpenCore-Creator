@@ -65,20 +65,18 @@ jobs:
             # No RELEASE_NOTES.md in the repo: use the notes below
             NOTES="$RUNNER_TEMP/release_notes.md"
             cat > "$NOTES" <<'EOF'
-          ## OpenCore Creator V11
+          ## OpenCore Creator V12
 
-          ### Update 01 Dec 2026 — New native app window
+          ### Update 02 Dec 2026 — Build tools check
+          - **Update OpenCore** now checks that nasm, ndisasm, iasl and mtoc are in `/usr/local/bin` before rebuilding, and installs the missing ones (same as Build OpenCore)
+          - The confirmation panel shows which tools are missing (e.g. "Missing: nasm") above the administrator password field; the password is asked only when a tool is missing
+          - The log names the missing tools: "Some binary files are missing: nasm"
 
-          - Every option now runs inside OpenCore Creator, no more Terminal: live log of git, xcodebuild and the build tools
-          - **Save Log** button: save the full log to a dated `.log` file
-          - **Stop** button: stops the script and every process it started (git, xcodebuild, ...)
-          - Indeterminate progress bar while an option is running
-          - Native sidebar with colored SF Symbols
-          - Built-in confirmation panel for Build OpenCore and Build Kexts, with an administrator password field when nasm, iasl or mtoc must be installed in `/usr/local/bin` (password checked before the build, no more osascript dialogs)
-          - OpenCore Package moved from the status menu into the app window
-          - Terminal Profile removed from the app (still available when the script is run in Terminal)
+          ### Update 01 Dec 2026 — New native app window (V11)
+          - Every option runs inside OpenCore Creator, no more Terminal: live log, **Save Log**, **Stop** and an indeterminate progress bar
+          - Native sidebar with colored SF Symbols and a built-in confirmation panel with administrator password field (no more osascript dialogs)
+          - OpenCore Package moved from the status menu into the app window, Terminal Profile removed from the app
           - Localized in 16 languages: da, de, en, es, fr, fr-CA, it, ja, ko, nl, pl, pt-PT, ru, sv, tr, zh-Hans
-          - New dark project page
 
           ### Output folders
           - OpenCore ➤ `$HOME/Github/OpenCorePkg`
