@@ -3,11 +3,18 @@
 
 <img width="256" alt="icon_512x512" src="https://github.com/chris1111/OpenCore-Creator/blob/master/AppIcon.iconset/icon_512x512.png">
 
-#### Latest Update 27 Sept 2025 Add build timestamps
+#### Latest Update 01 Dec 2026 New native app window, 16 languages
 
 ## List Update: ⬇︎
 <details> 
   <summary>View list Update</summary>
+
+- Update 01 Dec 2026 New native app window: Every option now runs inside OpenCore Creator (no more Terminal) with a live log, Save Log, Stop and an indeterminate progress bar
+- Native sidebar with colored SF Symbols, built-in confirmation panel with administrator password field (no more osascript dialogs)
+- OpenCore Package moved from the status menu into the app window, Terminal Profile removed from the app (still available in the script)
+- Localized in 16 languages: da, de, en, es, fr, fr-CA, it, ja, ko, nl, pl, pt-PT, ru, sv, tr, zh-Hans
+
+- Update 27 Sept 2025 Add build timestamps
 
 - Update 17 Sept 2025 Add Release V10
 - Fix Building IA32. Removed old build setup for OpenCore and updated terminal profile options. Add "Clear Dark"

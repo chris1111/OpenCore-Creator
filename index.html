@@ -1,432 +1,407 @@
 <!doctype html>
-<!-- Created with GFM2HTML: https://github.com/rvagg/gfm2html -->
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title></title>
-    <meta name="description" content="">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="created-with" content="https://github.com/rvagg/gfm2html">
-    <body style="background-color:#2d313a;">
-    <style type="text/css">
-/* most of normalize.css */
-article,aside,details,figcaption,figure,footer,header,hgroup,main,nav,section,summary{display:block;}[hidden],template{display:none;}html{font-family:sans-serif;/*1*/-ms-text-size-adjust:100%;/*2*/-webkit-text-size-adjust:100%;/*2*/}body{margin:0;}a{background:transparent;}a:focus{outline:thindotted;}a:active,a:hover{outline:0;}h1{font-size:2em;margin:0.67em0;}abbr[title]{border-bottom:1pxdotted;}b,strong{font-weight:bold;}dfn{font-style:italic;}hr{-moz-box-sizing:content-box;box-sizing:content-box;height:0;}mark{background:#ff0;color:#000;}code,kbd,pre,samp{font-family:monospace,serif;font-size:1em;}pre{white-space:pre-wrap;}q{quotes:"\201C""\201D""\2018""\2019";}small{font-size:80%;}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline;}sup{top:-0.5em;}sub{bottom:-0.25em;}img{border:0;}svg:not(:root){overflow:hidden;}table{border-collapse:collapse;border-spacing:0;}
-
-html {
-  font: 14px 'Helvetica Neue', Helvetica, arial, freesans, clean, sans-serif;
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenCore Creator — Build OpenCore &amp; Kexts on macOS</title>
+<meta name="description" content="OpenCore Creator: a macOS menu bar app that builds OpenCore and the Acidanthera kexts from source, with a live log, in 16 languages.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="AppIcon.iconset/icon_32x32.png">
+<style>
+:root{
+  --bg:#0b0d12; --bg2:#11141b; --card:#161a23; --card2:#1c212c; --line:#262c39;
+  --text:#e8ebf1; --muted:#9aa3b2; --dim:#6b7385;
+  --blue:#0a84ff; --orange:#ff9f0a; --green:#30d158; --teal:#40c8e0; --purple:#bf5af2;
+  --brown:#ac8e68; --indigo:#5e5ce6; --pink:#ff375f; --red:#ff453a;
+  --radius:16px;
 }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:16px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased}
+a{color:#64a8ff;text-decoration:none}
+a:hover{text-decoration:underline}
+code,pre,.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 
-.container {
-  line-height: 1.6;
-  color: #333;
-  background: #eee;
-  border-radius: 3px;
-  padding: 3px;
-  width: 790px;
-  margin: 10px auto;
-}
+/* background glow */
+.glow{position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:
+   radial-gradient(900px 500px at 15% -10%,rgba(10,132,255,.18),transparent 60%),
+   radial-gradient(700px 500px at 90% 0%,rgba(191,90,242,.14),transparent 60%),
+   radial-gradient(800px 600px at 50% 110%,rgba(255,159,10,.08),transparent 60%)}
 
-.body-content {
-  background-color: #fff;
-  border: 1px solid #CACACA;
-  padding: 30px;
-}
+/* nav */
+nav{position:sticky;top:0;z-index:10;backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);
+  background:rgba(11,13,18,.72);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--text)}
+.brand img{width:28px;height:28px}
+.brand:hover{text-decoration:none}
+nav .links{margin-left:auto;display:flex;gap:22px;font-size:14px}
+nav .links a{color:var(--muted)}
+nav .links a:hover{color:var(--text);text-decoration:none}
+@media (max-width:760px){nav .links a:not(.gh){display:none}}
 
-.body-content > *:first-child {
-  margin-top: 0 !important;
-}
+/* hero */
+.hero{padding:80px 0 40px;text-align:center}
+.hero .icon{width:150px;height:150px;filter:drop-shadow(0 20px 40px rgba(10,132,255,.35))}
+.hero h1{font-size:clamp(40px,6vw,68px);line-height:1.05;margin:22px 0 14px;letter-spacing:-.02em;
+  background:linear-gradient(180deg,#fff 30%,#a9b4c8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:clamp(17px,2.2vw,21px);color:var(--muted);max-width:720px;margin:0 auto 26px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:30px}
+.pill{font-size:13px;color:var(--muted);border:1px solid var(--line);background:var(--bg2);padding:5px 12px;border-radius:999px}
+.pill b{color:var(--text);font-weight:600}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:12px;font-weight:600;font-size:15px;border:1px solid transparent;transition:.15s}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.btn.primary{background:var(--blue);color:#fff;box-shadow:0 8px 24px rgba(10,132,255,.35)}
+.btn.primary:hover{background:#2a95ff}
+.btn.ghost{border-color:var(--line);color:var(--text);background:var(--bg2)}
+.btn.ghost:hover{border-color:#3a4254}
+.btn svg{width:18px;height:18px}
 
-a, a:visited {
-  color: #4183c4;
-  text-decoration: none;
-}
+/* app window mock */
+.mock{margin:56px auto 0;max-width:980px;border-radius:14px;overflow:hidden;border:1px solid #2b3140;
+  box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.03) inset;background:#1e1e22;text-align:left}
+.mock .body{display:grid;grid-template-columns:270px 1fr;min-height:470px}
+.side{background:linear-gradient(180deg,rgba(40,44,54,.95),rgba(30,33,41,.95));padding:14px 12px 14px;border-right:1px solid #2b3140;display:flex;flex-direction:column}
+.lights{display:flex;gap:8px;padding:2px 4px 18px}
+.lights i{width:12px;height:12px;border-radius:50%;display:block}
+.lights i:nth-child(1){background:#ff5f57}.lights i:nth-child(2){background:#febc2e}.lights i:nth-child(3){background:#28c840}
+.side .head{display:flex;gap:10px;align-items:center;padding:0 6px 14px}
+.side .head img{width:38px;height:38px}
+.side .head b{display:block;font-size:15px}
+.side .head small{color:var(--muted);font-size:11px}
+.row{display:flex;align-items:center;gap:12px;padding:6px 8px;border-radius:8px;font-size:13.5px;font-weight:500;color:#e6e8ee;cursor:default}
+.row:hover{background:rgba(255,255,255,.06)}
+.row.active{background:rgba(255,255,255,.09)}
+.gap{height:10px}
+.tile{width:24px;height:24px;border-radius:6px;display:grid;place-items:center;flex:none;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.15)}
+.tile svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.side .credit{margin-top:auto;padding:16px 8px 0;font-size:11px;color:var(--dim)}
+.main{display:flex;flex-direction:column;padding:38px 16px 12px 8px;background:#1e1e22}
+.log{flex:1;background:#1f1f1f;border:1px solid #333;border-radius:4px;padding:10px 12px;font-size:12px;line-height:1.55;color:#e6e6e6;overflow:hidden;position:relative}
+.log .info{color:#5aa6ff}
+.log .ok{color:#7ee787}
+.log .dim{color:#8b8b8b}
+.cursor{display:inline-block;width:7px;height:13px;background:#e6e6e6;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.bar{display:flex;align-items:center;gap:10px;padding-top:12px}
+.bar .status{flex:1;min-width:0;font-size:12.5px;color:#ddd}
+.prog{height:5px;border-radius:3px;background:#3a3a3f;overflow:hidden;margin-top:6px;position:relative}
+.prog::after{content:"";position:absolute;top:0;bottom:0;width:35%;border-radius:3px;background:var(--blue);animation:indet 1.6s ease-in-out infinite}
+@keyframes indet{0%{right:-35%}100%{right:100%}}
+.mbtn{font-size:12.5px;padding:4px 12px;border-radius:6px;background:#3a3a40;border:1px solid #4a4a52;color:#eee;display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
+.mbtn svg{width:12px;height:12px;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:820px){.mock .body{grid-template-columns:1fr}.side .credit{display:none}.side{padding-bottom:14px}.main{padding-top:12px}.bar .mbtn:not(.stop){display:none}}
 
-a:hover {
-  text-decoration: underline;
-}
+/* sections */
+section{padding:84px 0 10px}
+.kicker{color:var(--blue);font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.15;margin:8px 0 12px;letter-spacing:-.015em}
+.sub{color:var(--muted);max-width:720px;margin:0 0 34px}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+@media (max-width:900px){.g3{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:620px){.g3,.g2{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.card h3{margin:14px 0 6px;font-size:17px}
+.card p{margin:0;color:var(--muted);font-size:14.5px}
+.card .tile{width:40px;height:40px;border-radius:10px}
+.card .tile svg{width:22px;height:22px}
 
-p, blockquote, ul, ol, dl, table, pre {
-  margin: 15px 0;
-}
+/* options list */
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:900px){.opts{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:620px){.opts{grid-template-columns:1fr}}
+.opt{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.opt .tile{width:34px;height:34px;border-radius:9px}
+.opt .tile svg{width:19px;height:19px}
+.opt b{display:block;font-size:15px}
+.opt span{color:var(--muted);font-size:13.5px}
 
-  .markdown-body h1
-, .markdown-body h2
-, .markdown-body h3
-, .markdown-body h4
-, .markdown-body h5
-, .markdown-body h6 {
-  margin: 20px 0 10px;
-  padding: 0;
-  font-weight: bold;
-}
+/* paths */
+.paths{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:16px}
+@media (max-width:620px){.paths{grid-template-columns:1fr}}
+.path{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.path small{color:var(--muted);display:block;margin-bottom:4px}
+.path code{color:#7ee787;font-size:14px}
 
-h1 {
-  font-size: 2.5em;
-  color: #000;
-  border-bottom: 1px solid #ddd;
-}
+/* kexts */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;padding:6px 12px;border-radius:9px;background:var(--card);border:1px solid var(--line);color:#d6dbe5}
+.chip:hover{border-color:#3d4659;color:#fff}
 
-h2 {
-  font-size: 2em;
-  border-bottom: 1px solid #eee;
-  color: #000;
-}
+/* install */
+.steps{counter-reset:s;display:grid;gap:14px}
+.step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 18px 64px}
+.step::before{counter-increment:s;content:counter(s);position:absolute;left:18px;top:18px;width:30px;height:30px;border-radius:50%;
+  display:grid;place-items:center;font-weight:700;font-size:14px;background:rgba(10,132,255,.15);color:#64a8ff;border:1px solid rgba(10,132,255,.35)}
+.step b{display:block;margin-bottom:4px}
+.step p{margin:0;color:var(--muted);font-size:14.5px}
+.cmd{display:flex;align-items:center;gap:10px;margin-top:10px;background:#0a0c10;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.cmd code{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;font-size:13.5px;color:#e6e6e6}
+.cmd code::before{content:"$ ";color:var(--dim)}
+.copy{flex:none;font:600 12px -apple-system,BlinkMacSystemFont,sans-serif;color:var(--text);background:var(--card2);border:1px solid var(--line);border-radius:7px;padding:6px 10px;cursor:pointer}
+.copy:hover{border-color:#3d4659}
 
-img {
-  max-width: 100%;
-}
+/* screenshots */
+.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+@media (max-width:720px){.shots{grid-template-columns:1fr}}
+.shot{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;display:flex;flex-direction:column}
+.shot .imgbox{flex:1;display:grid;place-items:center;background:#0a0c10;border-radius:10px;padding:12px;min-height:180px}
+.shot img{max-width:100%;max-height:420px;border-radius:6px}
+.shot figcaption{color:var(--muted);font-size:14px;padding:12px 4px 2px}
 
-hr {
-  background: transparent url("/img/hr.png") repeat-x 0 0;
-  border: 0 none;
-  color: #ccc;
-  height: 4px;
-  padding: 0;
-}
+/* languages */
+.langs{display:flex;flex-wrap:wrap;gap:8px}
+.lang{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);font-size:13.5px;color:#d6dbe5}
+.lang small{color:var(--dim);margin-left:6px;font-family:ui-monospace,Menlo,monospace}
 
-table {
-  border-collapse: collapse;
-  border-spacing: 0;
-}
-
-tr:nth-child(2n) {
-  background-color: #f8f8f8;
-}
-
-.markdown-body tr {
-  border-top: 1px solid #ccc;
-  background-color: #fff;
-}
-
-td, th {
-  border: 1px solid #ccc;
-  padding: 6px 13px;
-}
-
-th {
-  font-weight: bold;
-}
-
-blockquote {
-  border-left: 4px solid #ddd;
-  padding: 0 15px;
-  color: #777;
-}
-
-blockquote > :last-child, blockquote > :first-child {
-  margin-bottom: 0px;
-}
-
-pre, code {
-  font-size: 13px;
-  font-family: 'UbuntuMono', monospace;
-  white-space: nowrap;
-  margin: 0 2px;
-  padding: 0px 5px;
-  border: 1px solid #eaeaea;
-  background-color: #f8f8f8;
-  border-radius: 3px;
-}
-
-pre > code {
-  white-space: pre;
-}
-
-pre {
-  overflow-x: auto;
-  white-space: pre;
-  padding: 10px;
-  line-height: 150%;
-  background-color: #f8f8f8;
-  border-color: #ccc;
-}
-
-pre code, pre tt {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background-color: transparent;
-  border: none;
-}
-
-  .highlight .c
-, .highlight .cm
-, .highlight .cp
-, .highlight .c1 {
-    color:#999988;
-    font-style:italic;
-}
-
-.highlight .err {
-  color:#a61717;
-  background-color:#e3d2d2
-}
-
-  .highlight .o
-, .highlight .gs
-, .highlight .kc
-, .highlight .kd
-, .highlight .kn
-, .highlight .kp
-, .highlight .kr {
-    font-weight:bold
-}
-
-.highlight .cs {
-  color:#999999;
-  font-weight:bold;
-  font-style:italic
-}
-
-.highlight .gd {
-  color:#000000;
-  background-color:#ffdddd
-}
-
-.highlight .gd .x {
-  color:#000000;
-  background-color:#ffaaaa
-}
-
-.highlight .ge {
-  font-style:italic
-}
-
-  .highlight .gr
-, .highlight .gt {
-    color:#aa0000
-}
-
-  .highlight .gh
-, .highlight .bp {
-    color:#999999
-}
-
-.highlight .gi {
-  color:#000000;
-  background-color:#ddffdd
-}
-
-.highlight .gi .x {
-  color:#000000;
-  background-color:#aaffaa
-}
-
-.highlight .go {
-  color:#888888
-}
-
-  .highlight .gp
-, .highlight .nn {
-    color:#555555
-}
-
-
-.highlight .gu {
-  color:#800080;
-  font-weight:bold
-}
-
-
-.highlight .kt {
-  color:#445588;
-  font-weight:bold
-}
-
-  .highlight .m
-, .highlight .mf
-, .highlight .mh
-, .highlight .mi
-, .highlight .mo
-, .highlight .il {
-    color:#009999
-}
-
-  .highlight .s
-, .highlight .sb
-, .highlight .sc
-, .highlight .sd
-, .highlight .s2
-, .highlight .se
-, .highlight .sh
-, .highlight .si
-, .highlight .sx
-, .highlight .s1 {
-    color:#d14
-}
-
-.highlight .n {
-  color:#333333
-}
-
-  .highlight .na
-, .highlight .no
-, .highlight .nv
-, .highlight .vc
-, .highlight .vg
-, .highlight .vi
-, .highlight .nb {
-    color:#0086B3
-}
-
-.highlight .nc {
-  color:#445588;
-  font-weight:bold
-}
-
-.highlight .ni {
-  color:#800080
-}
-
-  .highlight .ne
-, .highlight .nf {
-    color:#990000;
-    font-weight:bold
-}
-
-.highlight .nt {
-  color:#000080
-}
-
-.highlight .ow {
-  font-weight:bold
-}
-
-.highlight .w {
-  color:#bbbbbb
-}
-
-.highlight .sr {
-  color:#009926
-}
-
-.highlight .ss {
-  color:#990073
-}
-
-.highlight .gc {
-  color:#999;
-  background-color:#EAF2F5
-}
-
-@media print {
-  .container {
-    background: transparent;
-    border-radius: 0;
-    padding: 0;
-  }
-
-  .body-content {
-    border: none;
-  }
-}
+/* footer */
+footer{margin-top:90px;border-top:1px solid var(--line);padding:34px 0 50px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 30px;align-items:center;justify-content:space-between}
+footer .credits a{margin-right:14px}
 </style>
-  </head>
-  <body>
-    <div class="container">
-      <div class="body-content"><h2 id="opencore-creator">OpenCore-Creator</h2>
-<img width="256" height="256" alt="icon_256x256" src="https://github.com/chris1111/OpenCore-Creator/blob/master/AppIcon.iconset/icon_256x256.png?raw=true" /></li>
-<h4 id="latest-update-27-sept-2025-add-build-timestamps">Latest Update 27 Sept 2025 Add build timestamps</h4>
+</head>
+<body>
+<div class="glow"></div>
 
-<h2 id="list-update-">List Update: ⬇︎</h2>
-<details> 
-  <summary> ➤ View list Update</summary>
-  
-- Update 17 Sept 2025 Add Release V10  
-- Fix Building IA32. Removed old build setup for OpenCore and updated terminal profile options. Add &quot;Clear Dark&quot;</li>
-- Add patch from Mike Beaton:
-- Now working Xcode 16, Xcode 26
+<!-- SVG icon set (simple line icons in the style of SF Symbols) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></symbol>
+  <symbol id="i-hammer" viewBox="0 0 24 24"><path d="M14 4l6 6-3 3-6-6zM11 7L3 15l3 3 8-8"/></symbol>
+  <symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-4.5L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4.5l2-2.5M20 20v-5h-5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v9M8 12.5l4 4 4-4"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx=".5"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5zM3 7.5l9 4.5 9-4.5M12 12v9"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.5M4 4v4.5h4.5M12 8v4l3 2"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></symbol>
+  <symbol id="i-window" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M9 9v11"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+  <symbol id="i-menubar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 8h18M15 6h.01M18 6h.01"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+  <symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></symbol>
+</svg>
 
-- Update 12 Sept 2025 Add Xcode source AppleScriptObjC Project. OpenCore X64 only, IA32 is broken for building in Xcode 16
-
-- Update 28 Apr 2024 Release V8. Download then install mandatory binary&#39;s for building OpenCore if not exist. Update Icon program.
-
-- Update 17 February 2024 Add (Option 0) Check OC Version. Fix using any time (Option 5) OpenCore Package
-
-- Update 02 Sept 2023 Build more kexts
-
-- Update 20 Mar 2022 Add OpenCore Creator+Duet-V5, fix Release V5 Open and close command in latest Monterey 12
-
-- Update 12 Mar 2022 add Option 2 and 3 to make OpenCore Update, Option 5 OpenCore Package, Option P Terminal Profiles
-
-</details>
-
-<hr>
-<ul>
-<li>An easy builder of OpenCore (VirtualSMC / Other kext)</li>
-<li>OpenCore is create in ➤  $HOME/Github / OpenCorePkg</li>
-<li>Kexts is create in ➤  $HOME/Github / Build-Kexts</li>
-<li>Works from macOS Big Sur 11 to macOS Tahoe 26</li>
-<li>OpenCore Package is now Included Status Menue <a href="https://github.com/chris1111/OpenCore-Package">OpenCore Package</a></li>
-<li>Terminal Profiler is now Included (Option P) <a href="https://github.com/chris1111/Terminal-Profiler">Terminal Profiler</a></li>
-</ul>
-<h4 id="credit-acidanthera-apple">Credit: ☞ <a href="https://github.com/acidanthera">Acidanthera</a>, <a href="https://developer.apple.com/">Apple</a></h4>
-<hr>
-<h4 id="prerequisite-command-line-tools-clt-for-xcode-or-developer-apple-command-line-tools">Prerequisite: Command Line Tools (CLT) for Xcode or <a href="https://developer.apple.com/download/all/">Developer Apple Command Line Tools</a></h4>
-<ul>
-<li>[x] <code>Download Command Line tool from terminal</code></li>
-</ul>
-<p><code>xcode-select --install</code></p>
-<ul>
-<li>[x] <code>Xcode</code></li>
-<li>Download Xcode <a href="https://apps.apple.com/us/app/xcode/id497799835?mt=12">Xcode App Store</a> After downloading ➦ Open Xcode at least once</li>
-</ul>
-<h4 id="clone-and-build-">Clone and Build:</h4>
-<p><code><small>git clone https://github.com/chris1111/OpenCore-Creator.git &amp;&amp; cd $HOME/OpenCore-Creator &amp;&amp; make</small></code></p>
-<hr>
-<h3 id="list-of-kexts-">List of kexts: ⬇︎</h3>
-<details> 
-  <summary> ➤ View kexts list Update</summary>
-
-- AirportBrcmFixup.kext
-- AppleALC.kext
-- BlueToolFixup.kext 
-- BrcmBluetoothInjector.kext
-- BrcmFirmwareData.kext
-- BrcmFirmwareRepo.kext
-- BrcmNonPatchRAM.kext
-- BrcmNonPatchRAM2.kext
-- BrcmPatchRAM.kext
-- BrcmPatchRAM2.kext
-- BrcmPatchRAM3.kext
-- BrightnessKeys.kext
-- IntelMausi.kext
-- IntelSnowMausi.kext
-- Lilu.kext
-- RestrictEvents.kext
-- NVMeFix.kext
-- SMCBatteryManager.kext
-- SMCDellSensors.kext
-- SMCLightSensor.kext
-- SMCProcessor.kext
-- SMCSuperIO.kext
-- VirtualSMC.kext
-- VoodooPS2Controller.kext
-- WhateverGreen.kext
-- RealtekCardReader.kext
-- RealtekCardReaderFriend.kext
-- CryptexFixup.kext
-
-</details>
-
-<hr>
-<h4 id="download-release-v10-opencore-creator-v10-dmg">Download Release V10 ➥ <a href="https://github.com/chris1111/OpenCore-Creator/releases/tag/V10">OpenCore Creator-V10.dmg</a></h4>
-<h4 id="move-the-app-to-the-applications">Move the App to the Applications</h4>
-<ul>
-<li>Go to System Settings/Login Items &amp; Extensions then add the app by the + button to make the app at login
-<img width="479" height="423" alt="Screenshot 2025-09-12 at 5 09 33 PM" src="https://github.com/user-attachments/assets/b7fbc6f9-608b-4384-ab65-1073288d165c" /></li>
-</ul>
-<h4 id="open-opencore-creator-app-from-applications-then-run-it-from-status-menu">Open OpenCore Creator.app from Applications then run it from Status Menu</h4>
-<p><img width="311" height="80" alt="Screenshot 1" src="https://github.com/user-attachments/assets/cec6db7c-ae53-4b88-a16a-3e16d4c4aad8" /></p>
-<h4 id="option-opencore-creator-to-build-opencore">Option OpenCore Creator: to build OpenCore</h4>
-<ul>
-<li>Type 1 to build OpenCore
-<img width="592" height="930" alt="Screenshot 2" src="https://github.com/user-attachments/assets/5997ee69-2891-4f77-acd3-f6fb19e656fb" /></li>
-</ul>
-<h4 id="option-opencore-package-to-create-a-macos-installer-of-opencore">Option OpenCore Package: to create a macOS installer of OpenCore</h4>
-<p><img width="1049" height="841" alt="Screenshot 3" src="https://github.com/user-attachments/assets/fd42cf8d-b908-4821-a85f-ca1d24a7d95e" /></p>
-</div>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="AppIcon.iconset/icon_32x32@2x.png" alt="">OpenCore Creator</a>
+    <div class="links">
+      <a href="#features">Features</a>
+      <a href="#options">Options</a>
+      <a href="#kexts">Kexts</a>
+      <a href="#install">Install</a>
+      <a href="#screenshots">Screenshots</a>
+      <a class="gh" href="https://github.com/chris1111/OpenCore-Creator">GitHub</a>
     </div>
-  </body>
+  </div>
+</nav>
+
+<header class="hero wrap" id="top">
+  <img class="icon" src="AppIcon.iconset/icon_512x512.png" alt="OpenCore Creator icon">
+  <h1>OpenCore Creator</h1>
+  <p class="lead">An easy builder of OpenCore and the Acidanthera kexts, right from your menu bar. Every step runs in a native window with a live log — no Terminal needed.</p>
+  <div class="pills">
+    <span class="pill">macOS <b>Big Sur 11</b> → <b>Tahoe 26</b></span>
+    <span class="pill"><b>16</b> languages</span>
+    <span class="pill">AppleScriptObjC · <b>native</b></span>
+    <span class="pill">License <b>MIT</b></span>
+  </div>
+  <div class="cta">
+    <a class="btn primary" href="https://github.com/chris1111/OpenCore-Creator/releases">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-save"/></svg>Download</a>
+    <a class="btn ghost" href="https://github.com/chris1111/OpenCore-Creator">
+      <svg viewBox="0 0 24 24"><use href="#i-gh"/></svg>View on GitHub</a>
+  </div>
+
+  <!-- App window mock -->
+  <div class="mock" role="img" aria-label="OpenCore Creator app window">
+    <div class="body">
+      <aside class="side">
+        <div class="lights"><i></i><i></i><i></i></div>
+        <div class="head">
+          <img src="AppIcon.iconset/icon_128x128.png" alt="">
+          <div><b>OpenCore Creator</b><small>Build OpenCore &amp; Kexts</small></div>
+        </div>
+        <div class="row"><span class="tile" style="background:var(--blue)"><svg><use href="#i-info"/></svg></span>Check OpenCore version</div>
+        <div class="row active"><span class="tile" style="background:var(--orange)"><svg><use href="#i-hammer"/></svg></span>Build OpenCore</div>
+        <div class="row"><span class="tile" style="background:var(--green)"><svg><use href="#i-sync"/></svg></span>Check update OpenCore</div>
+        <div class="row"><span class="tile" style="background:var(--teal)"><svg><use href="#i-down"/></svg></span>Update OpenCore</div>
+        <div class="row"><span class="tile" style="background:var(--purple)"><svg><use href="#i-cpu"/></svg></span>Build Kexts OpenCore</div>
+        <div class="row"><span class="tile" style="background:var(--brown)"><svg><use href="#i-book"/></svg></span>Manuel references OpenCore</div>
+        <div class="gap"></div>
+        <div class="row"><span class="tile" style="background:var(--indigo)"><svg><use href="#i-box"/></svg></span>OpenCore Package</div>
+        <div class="row"><span class="tile" style="background:var(--pink)"><svg><use href="#i-clock"/></svg></span>View Commits OpenCore</div>
+        <div class="gap"></div>
+        <div class="row"><span class="tile" style="background:var(--red)"><svg><use href="#i-x"/></svg></span>Quit (Exit)</div>
+        <div class="credit">Credit OpenCore Team · Credit Apple</div>
+      </aside>
+      <div class="main">
+        <div class="log mono">
+<span class="info">▶ Build OpenCore   (Tuesday, December 1, 2026 at 19:33:12)</span><br>
+Build OpenCore<br>
+Binary files exists ! Build OpenCore<br>
+<span class="dim">Xcode 26.2 · Build version 17C48</span><br>
+Build Starting 2026-12-01 19:33:20<br>
+Clone Build<br>
+Cloning into 'OpenCorePkg'...<br>
+Building OpenCorePkg/OpenDuetPkg.dsc for X64 in RELEASE with XCODE5 ... <span class="ok">- OK</span><br>
+Building OpenCorePkg/OpenDuetPkg.dsc for IA32 in DEBUG with XCODE5 ... <span class="ok">- OK</span><br>
+Building OpenCorePkg/OpenCorePkg.dsc for X64 in RELEASE with XCODE5 ... <span class="ok">- OK</span><br>
+Building OpenCorePkg/OpenCorePkg.dsc for IA32 in NOOPT with XCODE5 ... <span class="cursor"></span>
+        </div>
+        <div class="bar">
+          <div class="status">Running: Build OpenCore…<div class="prog"></div></div>
+          <span class="mbtn"><svg stroke="#0a84ff"><use href="#i-save"/></svg>Save Log</span>
+          <span class="mbtn"><svg stroke="#98989f"><use href="#i-trash"/></svg>Clear</span>
+          <span class="mbtn stop"><svg stroke="#ff453a" fill="#ff453a"><use href="#i-stop"/></svg>Stop</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="features">
+  <div class="wrap">
+    <div class="kicker">Features</div>
+    <h2>A real Mac app for your build tools</h2>
+    <p class="sub">OpenCore Creator lives in the status menu. Open it and every option runs inside its own window — you see exactly what happens, without touching the Terminal.</p>
+    <div class="grid g3">
+      <div class="card"><span class="tile" style="background:var(--blue)"><svg><use href="#i-window"/></svg></span>
+        <h3>Native window, no Terminal</h3><p>Every option runs in the app with a live log of git, xcodebuild and the build tools, line by line.</p></div>
+      <div class="card"><span class="tile" style="background:var(--orange)"><svg><use href="#i-hammer"/></svg></span>
+        <h3>OpenCore from source</h3><p>Clones OpenCorePkg, builds OpenDuet and OpenCore for X64 and IA32, then opens the Binaries folder.</p></div>
+      <div class="card"><span class="tile" style="background:var(--purple)"><svg><use href="#i-cpu"/></svg></span>
+        <h3>All the kexts in one click</h3><p>Lilu, VirtualSMC, AppleALC, WhateverGreen, VoodooPS2 and more, built with MacKernelSDK and gathered in one Build folder.</p></div>
+      <div class="card"><span class="tile" style="background:var(--indigo)"><svg><use href="#i-lock"/></svg></span>
+        <h3>Built-in confirmation</h3><p>A native panel confirms each build. If nasm, iasl or mtoc are missing, the administrator password is asked right there and checked before the build starts.</p></div>
+      <div class="card"><span class="tile" style="background:var(--green)"><svg><use href="#i-doc"/></svg></span>
+        <h3>Save Log, Stop, progress</h3><p>Save the full log to a dated .log file, stop a build with all its processes, and follow it with an indeterminate progress bar.</p></div>
+      <div class="card"><span class="tile" style="background:var(--pink)"><svg><use href="#i-globe"/></svg></span>
+        <h3>16 languages</h3><p>The app follows the macOS language: English, Français, Deutsch, Español, 日本語, 中文 and more.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="options">
+  <div class="wrap">
+    <div class="kicker">Options</div>
+    <h2>Everything in the sidebar</h2>
+    <p class="sub">Each option has its own colored icon, just like in the app.</p>
+    <div class="opts">
+      <div class="opt"><span class="tile" style="background:var(--blue)"><svg><use href="#i-info"/></svg></span><div><b>Check OpenCore version</b><span>Reads the version of your local OpenCorePkg.</span></div></div>
+      <div class="opt"><span class="tile" style="background:var(--orange)"><svg><use href="#i-hammer"/></svg></span><div><b>Build OpenCore</b><span>Fresh clone and full build of OpenCore + Duet.</span></div></div>
+      <div class="opt"><span class="tile" style="background:var(--green)"><svg><use href="#i-sync"/></svg></span><div><b>Check update OpenCore</b><span>Fetches and pulls the latest OpenCorePkg commits.</span></div></div>
+      <div class="opt"><span class="tile" style="background:var(--teal)"><svg><use href="#i-down"/></svg></span><div><b>Update OpenCore</b><span>Pulls the latest sources and rebuilds OpenCore.</span></div></div>
+      <div class="opt"><span class="tile" style="background:var(--purple)"><svg><use href="#i-cpu"/></svg></span><div><b>Build Kexts OpenCore</b><span>Clones and builds the kexts listed below.</span></div></div>
+      <div class="opt"><span class="tile" style="background:var(--brown)"><svg><use href="#i-book"/></svg></span><div><b>Manuel references OpenCore</b><span>Opens the OpenCore Configuration.pdf.</span></div></div>
+      <div class="opt"><span class="tile" style="background:var(--indigo)"><svg><use href="#i-box"/></svg></span><div><b>OpenCore Package</b><span>Creates a macOS installer of OpenCore — <a href="https://github.com/chris1111/OpenCore-Package">OpenCore Package</a>.</span></div></div>
+      <div class="opt"><span class="tile" style="background:var(--pink)"><svg><use href="#i-clock"/></svg></span><div><b>View Commits OpenCore</b><span>Opens the latest OpenCorePkg commits on GitHub.</span></div></div>
+      <div class="opt"><span class="tile" style="background:var(--red)"><svg><use href="#i-x"/></svg></span><div><b>Quit (Exit)</b><span>Closes the window; the app stays in the status menu.</span></div></div>
+    </div>
+    <div class="paths">
+      <div class="path"><small>OpenCore is created in</small><code>➤ $HOME/Github/OpenCorePkg</code></div>
+      <div class="path"><small>Kexts are created in</small><code>➤ $HOME/Github/Build-Kexts</code></div>
+    </div>
+  </div>
+</section>
+
+<section id="kexts">
+  <div class="wrap">
+    <div class="kicker">Kexts</div>
+    <h2>Kexts built from source</h2>
+    <p class="sub">Built from the official repositories of <a href="https://github.com/acidanthera">Acidanthera</a> and <a href="https://github.com/0xFireWolf">0xFireWolf</a>.</p>
+    <div class="chips">
+      <span class="chip">AirportBrcmFixup.kext</span><span class="chip">AppleALC.kext</span><span class="chip">BlueToolFixup.kext</span>
+      <span class="chip">BrcmBluetoothInjector.kext</span><span class="chip">BrcmFirmwareData.kext</span><span class="chip">BrcmFirmwareRepo.kext</span>
+      <span class="chip">BrcmNonPatchRAM.kext</span><span class="chip">BrcmNonPatchRAM2.kext</span><span class="chip">BrcmPatchRAM.kext</span>
+      <span class="chip">BrcmPatchRAM2.kext</span><span class="chip">BrcmPatchRAM3.kext</span><span class="chip">BrightnessKeys.kext</span>
+      <span class="chip">IntelMausi.kext</span><span class="chip">IntelSnowMausi.kext</span><span class="chip">Lilu.kext</span>
+      <span class="chip">RestrictEvents.kext</span><span class="chip">NVMeFix.kext</span><span class="chip">SMCBatteryManager.kext</span>
+      <span class="chip">SMCDellSensors.kext</span><span class="chip">SMCLightSensor.kext</span><span class="chip">SMCProcessor.kext</span>
+      <span class="chip">SMCSuperIO.kext</span><span class="chip">VirtualSMC.kext</span><span class="chip">VoodooPS2Controller.kext</span>
+      <span class="chip">WhateverGreen.kext</span><span class="chip">RealtekCardReader.kext</span><span class="chip">RealtekCardReaderFriend.kext</span>
+      <span class="chip">CryptexFixup.kext</span>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <div class="kicker">Install</div>
+    <h2>Get started</h2>
+    <p class="sub">You need the Command Line Tools for Xcode and Xcode itself.</p>
+    <div class="steps">
+      <div class="step"><b>Install the Command Line Tools</b><p>Or download them from <a href="https://developer.apple.com/download/all/">Apple Developer</a>.</p>
+        <div class="cmd"><code>xcode-select --install</code><button class="copy">Copy</button></div></div>
+      <div class="step"><b>Install Xcode</b><p>Download <a href="https://apps.apple.com/us/app/xcode/id497799835?mt=12">Xcode from the App Store</a>, then open it at least once.</p></div>
+      <div class="step"><b>Download the app, or clone and build it</b><p>Get the latest release from <a href="https://github.com/chris1111/OpenCore-Creator/releases">Releases</a>, or build it yourself:</p>
+        <div class="cmd"><code>git clone https://github.com/chris1111/OpenCore-Creator.git &amp;&amp; cd $HOME/OpenCore-Creator &amp;&amp; make</code><button class="copy">Copy</button></div></div>
+      <div class="step"><b>Move the app to Applications</b><p>To start it at login, go to System Settings › Login Items &amp; Extensions and add the app with the + button.</p></div>
+      <div class="step"><b>Run it from the status menu</b><p>Click the OpenCore icon in the menu bar, choose <b style="display:inline">OpenCore Creator</b> and pick an option in the window.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="screenshots">
+  <div class="wrap">
+    <div class="kicker">Screenshots</div>
+    <h2>See it in action</h2>
+    <p class="sub">From the status menu to a finished build.</p>
+    <div class="shots">
+      <figure class="shot" style="margin:0"><div class="imgbox"><img loading="lazy" src="https://github.com/user-attachments/assets/b7fbc6f9-608b-4384-ab65-1073288d165c" alt="Login Items"></div><figcaption>Add it to Login Items &amp; Extensions</figcaption></figure>
+      <figure class="shot" style="margin:0"><div class="imgbox"><img loading="lazy" src="https://github.com/user-attachments/assets/cec6db7c-ae53-4b88-a16a-3e16d4c4aad8" alt="Status menu"></div><figcaption>Run it from the status menu</figcaption></figure>
+      <figure class="shot" style="margin:0"><div class="imgbox"><img loading="lazy" src="https://github.com/user-attachments/assets/8d16e8d7-c991-49d0-901c-4529a5a8f42b" alt="Build OpenCore"></div><figcaption>Build OpenCore from the app window</figcaption></figure>
+      <figure class="shot" style="margin:0"><div class="imgbox"><img loading="lazy" src="https://github.com/user-attachments/assets/fd42cf8d-b908-4821-a85f-ca1d24a7d95e" alt="OpenCore Package"></div><figcaption>OpenCore Package: create a macOS installer of OpenCore</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="languages">
+  <div class="wrap">
+    <div class="kicker">Languages</div>
+    <h2>Speaks your language</h2>
+    <p class="sub">The app follows the language of macOS. The build output itself stays in English, as it comes from the tools.</p>
+    <div class="langs">
+      <span class="lang">English<small>en</small></span><span class="lang">Français<small>fr</small></span><span class="lang">Français (Canada)<small>fr-CA</small></span>
+      <span class="lang">Deutsch<small>de</small></span><span class="lang">Español<small>es</small></span><span class="lang">Italiano<small>it</small></span>
+      <span class="lang">Português (Portugal)<small>pt-PT</small></span><span class="lang">Nederlands<small>nl</small></span><span class="lang">Dansk<small>da</small></span>
+      <span class="lang">Svenska<small>sv</small></span><span class="lang">Polski<small>pl</small></span><span class="lang">Türkçe<small>tr</small></span>
+      <span class="lang">Русский<small>ru</small></span><span class="lang">日本語<small>ja</small></span><span class="lang">한국어<small>ko</small></span>
+      <span class="lang">简体中文<small>zh-Hans</small></span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="credits">Credit ☞ <a href="https://github.com/acidanthera">Acidanthera</a><a href="https://developer.apple.com/">Apple</a></div>
+    <div>© 2019–2026 <a href="https://github.com/chris1111">chris1111</a> · <a href="http://hackintosh-montreal.com">Hackintosh Montréal</a> · <a href="https://github.com/chris1111/OpenCore-Creator/blob/master/LICENSE">MIT License</a></div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.copy').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.previousElementSibling.textContent;
+    function done() { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1400); }
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(t).then(done, function () {});
+    } else {
+      var a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select();
+      try { document.execCommand('copy'); done(); } catch (e) {} document.body.removeChild(a);
+    }
+  });
+});
+</script>
+</body>
 </html>

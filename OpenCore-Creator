@@ -10,6 +10,33 @@ version="1.0"
 
 PARENTDIR=$(dirname "$0")
 cd "$PARENTDIR"
+
+# App mode: called by the OpenCore Creator menu bar app as
+#   OpenCore-Creator --app <option>
+# Runs a single option without the menu; output goes to the app window.
+APP_MODE=0
+if [ "$1" = "--app" ]; then
+  APP_MODE=1
+  APP_OPTION="$2"
+  # No terminal: make tput/clear silent
+  tput() { :; }
+  clear() { :; }
+  # No terminal for sudo: the app asks the password in its window and sends it
+  # once on stdin (--pass-stdin). It is kept in a shell variable only.
+  OCC_PASS=""
+  if [ "$3" = "--pass-stdin" ]; then
+    IFS= read -r OCC_PASS
+  fi
+  sudo() {
+    if [ -n "$OCC_PASS" ]; then
+      printf '%s\n' "$OCC_PASS" | /usr/bin/sudo -S -p '' "$@"
+    else
+      /usr/bin/sudo -n "$@"
+    fi
+  }
+fi
+
+if [ "$APP_MODE" != "1" ]; then
 #   Slick Progress Bar
 sleep 1 & PID=$! #Progress Bar
 
@@ -28,6 +55,7 @@ while kill -0 $PID 2> /dev/null; do
 done
 
 printf '\e[8;47;82t'
+fi
 
 nameh=`users`
 function echob() {
@@ -104,6 +132,7 @@ function OPENCORE
 {
 head
 echo " "
+if [ "$APP_MODE" != "1" ]; then  # app mode: the app already asked for confirmation
 response=$(osascript -e 'tell app "System Events" to display dialog "
 Welcome to OpenCore Creator
 This program allows you to build OpenCore.
@@ -128,6 +157,7 @@ tput sgr0
 
 echo "              = = = = = = = = = = = = = = = = = = = = = = = = =  "
   exit 0
+fi
 fi
 
 echo "Build OpenCore"
@@ -274,6 +304,7 @@ function KEXTS
 {
 head
 echo " "
+if [ "$APP_MODE" != "1" ]; then  # app mode: the app already asked for confirmation
 response=$(osascript -e 'tell app "System Events" to display dialog "
 Welcome to OpenCore Creator
 This program allows you to build kexts for OpenCore.
@@ -298,6 +329,7 @@ tput sgr0
 
 echo "              = = = = = = = = = = = = = = = = = = = = = = = = =  "
   exit 0
+fi
 fi
 
 echo "Build Kexts"
@@ -682,6 +714,21 @@ echo " "
 exit 123456
 
 }
+# App mode: run the requested option once, then exit
+# (P and X are handled by the app itself)
+if [ "$APP_MODE" = "1" ]; then
+case $APP_OPTION in
+0) OPENCOREV ;;
+1) OPENCORE ;;
+2) CHECKUPDATE ;;
+3) UPDATE ;;
+4) KEXTS ;;
+5) MANUEL ;;
+v|V) COMMITS ;;
+*) echo "Unknown option: $APP_OPTION"; exit 1 ;;
+esac
+exit 0
+fi
 while [ 1 ]
 do
 head

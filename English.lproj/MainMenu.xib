@@ -25,13 +25,6 @@
                         <action selector="doMenuStuff:" target="494" id="539"/>
                     </connections>
                 </menuItem>
-                <menuItem isSeparatorItem="YES" id="543"/>
-                <menuItem title="📦 OpenCore Package" id="BLS-x1-GSf">
-                    <modifierMask key="keyEquivalentModifierMask"/>
-                    <connections>
-                        <action selector="doSomething:" target="494" id="ppF-eg-lhH"/>
-                    </connections>
-                </menuItem>
                 <menuItem isSeparatorItem="YES" id="bgo-ux-JeF"/>
                 <menuItem title="Quit" id="534">
                     <modifierMask key="keyEquivalentModifierMask"/>
