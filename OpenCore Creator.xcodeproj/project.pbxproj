@@ -77,6 +77,14 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		C0DE40000000000000000001 /* Languages */ = {
+			isa = PBXGroup;
+			children = (
+				C0DE10000000000000000001 /* Localizable.strings */,
+			);
+			path = Languages;
+			sourceTree = "<group>";
+		};
 		080E96DDFE201D6D7F000001 /* Classes */ = {
 			isa = PBXGroup;
 			children = (
@@ -144,7 +152,7 @@
 				9015E6C611585729008B2646 /* Assistant.png */,
 				83CF9F6E2E738CEC00F21921 /* OpenCoreCreator-Info.plist */,
 				089C165CFE840E0CC02AAC07 /* InfoPlist.strings */,
-				C0DE10000000000000000001 /* Localizable.strings */,
+				C0DE40000000000000000001 /* Languages */,
 				83E263832D29F3DA00AF94A8 /* Assets.xcassets */,
 				83E263852D29F3E000AF94A8 /* AppIcon.icns */,
 				1DDD58140DA1D0A300B32029 /* MainMenu.xib */,
